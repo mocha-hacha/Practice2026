@@ -1,0 +1,5 @@
+/* Дополнительные правила для таблиц и состояний загрузки */
+.page-content { min-width: 0; }
+.load-error { padding: 18px; border: 1px solid #efd0d0; border-radius: 6px; background: #fff7f7; color: #a74646; }
+.table-wrap table { min-width: 620px; }
+td .status { white-space: nowrap; }
