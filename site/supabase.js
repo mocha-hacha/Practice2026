@@ -202,6 +202,14 @@ async function loadPage(pageName) {
         else if (pageLoaders[pageName]) await pageLoaders[pageName]();
     } catch (error) {
         console.error('Ошибка загрузки раздела ' + pageName + ':', error);
+        const targets = {
+            dashboard: 'dashboard-alerts',
+            dishes: 'dishes-table',
+            recipes: 'recipes-table'
+        };
+        if (error.code === '42501' && targets[pageName]) {
+            showMessage(targets[pageName], 'Доступ к этому разделу пока не открыт политиками безопасности базы данных');
+        }
     }
 }
 
