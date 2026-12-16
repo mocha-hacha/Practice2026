@@ -3,12 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Пельменная Бабы Зины</title>
+    <title>Баба Зины — учёт ресторана</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Пельменная Бабы Зины</h1>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">БЗ</div>
+                <div>
+                    <strong>Баба Зины</strong>
+                    <span>Система учёта</span>
+                </div>
+            </div>
 
+            <div class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+            <nav class="navigation">
+                <button class="nav-link active" data-page="dashboard"><span>⌂</span>Обзор</button>
+                <button class="nav-link" data-page="stock"><span>▦</span>Склад</button>
+                <button class="nav-link" data-page="deliveries"><span>⇩</span>Поставки</button>
+                <button class="nav-link" data-page="batches"><span>▤</span>Партии</button>
+                <button class="nav-link" data-page="dishes"><span>◫</span>Блюда</button>
+                <button class="nav-link" data-page="recipes"><span>≡</span>Рецептуры</button>
+                <button class="nav-link" data-page="orders"><span>▣</span>Заказы</button>
+                <button class="nav-link" data-page="stop-list"><span>⊘</span>Стоп-лист</button>
+                <button class="nav-link" data-page="expiration"><span>◷</span>Сроки годности</button>
+                <button class="nav-link" data-page="supplies"><span>＋</span>Закупки</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="connection-dot" id="connection-dot"></span>
+                <span id="connection-label">Проверка подключения…</span>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <div class="breadcrumb">ПЕЛЬМЕННАЯ / УПРАВЛЕНИЕ</div>
+                    <h1 id="page-title">Обзор</h1>
+                </div>
+                <div class="topbar-right">
+                    <span class="today-label" id="today-label"></span>
+                    <button class="refresh-button" id="refresh-button" type="button">Обновить данные</button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <section class="page active" id="page-dashboard" data-title="Обзор">
+                    <p class="page-description">Краткая информация о состоянии склада и работе системы.</p>
+                    <div class="summary-grid">
+                        <article class="summary-card"><span>Виды продуктов</span><strong id="summary-products">—</strong><small>Позиции в справочнике</small></article>
+                        <article class="summary-card"><span>Партии на складе</span><strong id="summary-batches">—</strong><small>Партии с остатком</small></article>
+                        <article class="summary-card"><span>Предупреждения</span><strong id="summary-alerts">—</strong><small>Требуют внимания</small></article>
+                        <article class="summary-card"><span>Блюда в стоп-листе</span><strong id="summary-stop-list">—</strong><small>Недоступные позиции меню</small></article>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-heading"><div><h2>Последние предупреждения</h2><p>Партии с истекающим сроком или просроченные</p></div></div>
+                        <div class="table-wrap"><table><thead><tr><th>Партия</th><th>Продукт</th><th>Остаток</th><th>Срок годности</th><th>Статус</th></tr></thead><tbody id="dashboard-alerts"><tr><td colspan="5" class="empty">Загрузка данных…</td></tr></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="page-stock" data-title="Склад">
+                    <p class="page-description">Текущие остатки продуктов с учётом срока годности.</p>
+                    <div class="panel"><div class="panel-heading"><div><h2>Складские остатки</h2><p>Данные из представления current_stock</p></div></div>
+                        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Продукт</th><th>Категория</th><th>Всего</th><th>Доступно</th><th>Просрочено</th><th>Ед.</th></tr></thead><tbody id="stock-table"><tr><td colspan="7" class="empty">Загрузка данных…</td></tr></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="page-deliveries" data-title="Поставки">
+                    <p class="page-description">Журнал поступления продуктов в ресторан.</p>
+                    <div class="panel"><div class="panel-heading"><div><h2>Поставки</h2><p>Зарегистрированные поставки</p></div></div>
+                        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Номер поставки</th><th>Дата создания</th><th>Дата получения</th><th>Поставщик</th></tr></thead><tbody id="deliveries-table"><tr><td colspan="5" class="empty">Загрузка данных…</td></tr></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="page-batches" data-title="Партии">
+                    <p class="page-description">Остатки и сроки хранения отдельных партий продуктов.</p>
+                    <div class="panel"><div class="panel-heading"><div><h2>Партии продуктов</h2><p>Сортировка по ближайшему сроку годности</p></div></div>
+                        <div class="table-wrap"><table><thead><tr><th>Номер партии</th><th>Продукт</th><th>Поступило</th><th>Остаток</th><th>Дата производства</th><th>Годен до</th><th>Осталось дней</th><th>Статус</th></tr></thead><tbody id="batches-table"><tr><td colspan="8" class="empty">Загрузка данных…</td></tr></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="page-dishes" data-title="Блюда">
+                    <p class="page-description">Меню ресторана и текущая доступность блюд.</p>
+                    <div class="panel"><div class="panel-heading"><div><h2>Меню</h2><p>Доступность рассчитывается по складским остаткам</p></div></div>
+                        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Название блюда</th><th>Описание</th><th>Доступность</th></tr></thead><tbody id="dishes-table"><tr><td colspan="4" class="empty">Загрузка данных…</td></tr></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="page-recipes" data-title="Рецептуры">
+                    <p class="page-description">Состав блюд и расход ингредиентов на одну порцию.</p>
+                    <div class="panel"><div class="panel-heading"><div><h2>Рецептуры</h2><p>Связь блюд с продуктами</p></div></div>
+                        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Блюдо</th><th>ID продукта</th><th>Количество на порцию</th></tr></thead><tbody id="recipes-table"><tr><td colspan="4" class="empty">Загрузка данных…</td></tr></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="page-orders" data-title="Заказы">
+                    <p class="page-description">История заказов и их текущие статусы.</p>
+                    <div class="panel"><div class="panel-heading"><div><h2>Заказы</h2><p>Зарегистрированные заказы ресторана</p></div></div>
+                        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Номер заказа</th><th>Дата создания</th><th>Статус</th></tr></thead><tbody id="orders-table"><tr><td colspan="4" class="empty">Загрузка данных…</td></tr></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="page-stop-list" data-title="Стоп-лист">
+                    <p class="page-description">Блюда, которые временно нельзя приготовить из-за нехватки ингредиентов.</p>
+                    <div class="panel"><div class="panel-heading"><div><h2>Стоп-лист блюд</h2><p>Формируется автоматически</p></div></div>
+                        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Блюдо</th><th>Причина недоступности</th></tr></thead><tbody id="stop-list-table"><tr><td colspan="3" class="empty">Загрузка данных…</td></tr></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="page-expiration" data-title="Сроки годности">
+                    <p class="page-description">Сигналы по партиям, срок хранения которых закончился или подходит к концу.</p>
+                    <div class="panel"><div class="panel-heading"><div><h2>Предупреждения по срокам</h2><p>Активные сигналы системы</p></div></div>
+                        <div class="table-wrap"><table><thead><tr><th>Партия</th><th>Продукт</th><th>Остаток</th><th>Годен до</th><th>Осталось дней</th><th>Предупреждение</th></tr></thead><tbody id="expiration-table"><tr><td colspan="6" class="empty">Загрузка данных…</td></tr></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="page-supplies" data-title="Закупки">
+                    <p class="page-description">Расчёт потребности в продуктах на следующие семь дней.</p>
+                    <div class="panel"><div class="panel-heading"><div><h2>Рекомендации по закупкам</h2><p>Расчёт на основе заказов за последние 30 дней</p></div></div>
+                        <div class="table-wrap"><table><thead><tr><th>Продукт</th><th>Доступно</th><th>Расход за 30 дней</th><th>Заказов</th><th>Потребность на 7 дней</th><th>Рекомендуется заказать</th><th>Качество прогноза</th></tr></thead><tbody id="supplies-table"><tr><td colspan="7" class="empty">Загрузка данных…</td></tr></tbody></table></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
     <script type="module" src="supabase.js"></script>
 </body>
 </html>
