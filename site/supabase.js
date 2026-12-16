@@ -104,7 +104,10 @@ async function loadTable(source, targetId, columns, renderRow, options = {}) {
 
     const { data, error } = await query;
     if (error) {
-        showMessage(targetId, 'Не удалось загрузить данные: ' + error.message);
+        const message = error.code === '42501'
+            ? 'Доступ к этому разделу пока не открыт политиками безопасности базы данных'
+            : 'Не удалось загрузить данные: ' + error.message;
+        showMessage(targetId, message);
         throw error;
     }
 
@@ -161,25 +164,27 @@ async function loadRecipes() {
 }
 
 async function loadDashboard() {
+    // Для главной страницы используем только представления,
+    // к которым уже открыт безопасный доступ на чтение.
     const results = await Promise.all([
-        supabase.from('products').select('id', { count: 'exact', head: true }),
+        supabase.from('current_stock').select('product_id', { count: 'exact', head: true }),
         supabase.from('batch_expiration_status').select('batch_id').gt('quantity_remaining', 0),
         supabase.from('batch_expiration_alerts').select('batch_id'),
-        supabase.from('dish_stop_list').select('dish_id'),
         supabase.from('batch_expiration_alerts')
             .select('batch_number,product_name,quantity_remaining,expiration_date,expiration_status')
             .order('days_until_expiration', { ascending: true })
             .limit(5)
     ]);
 
-    const [products, batches, alerts, stopList, recentAlerts] = results;
+    const [products, batches, alerts, recentAlerts] = results;
     const firstError = results.find(result => result.error);
     if (firstError) throw firstError.error;
 
     document.getElementById('summary-products').textContent = products.count ?? '—';
     document.getElementById('summary-batches').textContent = batches.data?.length ?? 0;
     document.getElementById('summary-alerts').textContent = alerts.data?.length ?? 0;
-    document.getElementById('summary-stop-list').textContent = stopList.data?.length ?? 0;
+    // Стоп-лист пока не открыт для публичного чтения из-за настроек RLS.
+    document.getElementById('summary-stop-list').textContent = '—';
 
     const body = document.getElementById('dashboard-alerts');
     if (!recentAlerts.data || recentAlerts.data.length === 0) {
@@ -191,7 +196,6 @@ async function loadDashboard() {
             '</td><td>' + statusBadge(row.expiration_status) + '</td></tr>').join('');
     }
 }
-
 async function loadPage(pageName) {
     try {
         if (pageName === 'dashboard') await loadDashboard();
