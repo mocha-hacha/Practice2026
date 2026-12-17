@@ -115,11 +115,11 @@ begin
   returning id into v_item_id;
   insert into public.product_batches(
     delivery_item_id, batch_number, production_date, shelf_life_days,
-    expiration_date, quantity_received, quantity_remaining
+    quantity_received, quantity_remaining
   )
   values (
     v_item_id, btrim(p_batch_number), p_production_date, p_shelf_life_days,
-    v_expiration_date, p_quantity, p_quantity
+    p_quantity, p_quantity
   );
   return v_delivery_id;
 end;
