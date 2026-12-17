@@ -144,3 +144,11 @@ td { color: #39434d; }
     background: #fff; color: #6b747d; cursor: pointer; font-size: 11px;
 }
 .logout-button:hover { background: #f5f7f9; }
+
+.access-label { color: #78838e; font-size: 11px; }
+.admin-login-button, .login-cancel {
+    padding: 8px 11px; border: 1px solid #dce1e6; border-radius: 5px;
+    background: #fff; color: #39434d; cursor: pointer; font-size: 11px;
+}
+.admin-login-button:hover, .login-cancel:hover { background: #f5f7f9; }
+.login-cancel { width: 100%; margin-top: 10px; }
