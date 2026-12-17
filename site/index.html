@@ -14,13 +14,13 @@
             <div class="brand-mark login-mark">БЗ</div>
             <p class="login-eyebrow">ПЕЛЬМЕННАЯ · УПРАВЛЕНИЕ</p>
             <h1>Баба Зины</h1>
-            <p class="login-description">Войдите, чтобы открыть административную панель.</p>
+            <p class="login-description">Вход предназначен только для администратора. Посетители могут просматривать данные без авторизации.</p>
             <label for="login-email">Электронная почта</label>
             <input id="login-email" name="email" type="email" autocomplete="username" required>
             <label for="login-password">Пароль</label>
             <input id="login-password" name="password" type="password" autocomplete="current-password" required>
             <button class="login-submit" id="login-submit" type="submit">Войти</button>
-            <p class="login-message" id="login-message" role="status"></p>
+            <button class="login-cancel" id="login-cancel" type="button">Вернуться к просмотру</button>\n            <p class="login-message" id="login-message" role="status"></p>
         </form>
     </section>
 
@@ -54,7 +54,7 @@
                 <div class="topbar-right">
                     <span class="today-label" id="today-label"></span>
                     <button class="refresh-button" id="refresh-button" type="button">Обновить</button>
-                    <button class="logout-button" id="logout-button" type="button">Выйти</button>
+                    <span class="access-label" id="access-label">Режим просмотра</span>\n                    <button class="admin-login-button" id="admin-login-button" type="button">Вход администратора</button>\n                    <button class="logout-button" id="logout-button" type="button" hidden>Выйти</button>
                 </div>
             </header>
             <div class="page-content" id="page-content" aria-live="polite">
