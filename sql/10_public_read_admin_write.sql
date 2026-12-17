@@ -126,3 +126,10 @@ end;
 $$;
 revoke all on function public.register_delivery(text,bigint,numeric,date,integer,text) from public, anon;
 grant execute on function public.register_delivery(text,bigint,numeric,date,integer,text) to authenticated;
+
+alter view public.current_stock set (security_invoker = true);
+alter view public.batch_expiration_status set (security_invoker = true);
+alter view public.dish_availability set (security_invoker = true);
+alter view public.dish_stop_list set (security_invoker = true);
+alter view public.batch_expiration_alerts set (security_invoker = true);
+alter view public.supply_recommendations set (security_invoker = true);
