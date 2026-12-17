@@ -9,7 +9,7 @@ const pageTitles = {
     dishes: 'Блюда', recipes: 'Рецептуры', orders: 'Заказы',
     'stop-list': 'Стоп-лист', expiration: 'Сроки годности', supplies: 'Закупки'
 };
-let activePage = 'dashboard';
+let activePage = 'dashboard';\nlet isAdmin = false;
 let pageRequest = 0;
 
 function formatNumber(value) {
@@ -207,13 +207,19 @@ function setLoginMessage(message, isError = true) {
     element.classList.toggle('error', isError);
 }
 async function showApplication(session) {
-    document.getElementById('login-screen').hidden = Boolean(session);
-    document.getElementById('app').hidden = !session;
-    if (session) {
-        document.getElementById('connection-label').textContent = 'Проверка базы данных…';
-        await checkConnection();
-        await switchPage(activePage);
+    isAdmin = session?.user?.id === 'edf16d3c-f4a6-44e2-ae99-a2ea828f4430';
+    if (session && !isAdmin) {
+        await supabase.auth.signOut();
+        session = null;
     }
+    document.getElementById('login-screen').hidden = true;
+    document.getElementById('app').hidden = false;
+    document.getElementById('admin-login-button').hidden = isAdmin;
+    document.getElementById('logout-button').hidden = !isAdmin;
+    document.getElementById('access-label').textContent = isAdmin ? 'Администратор' : 'Режим просмотра';
+    document.getElementById('connection-label').textContent = 'Проверка базы данных…';
+    await checkConnection();
+    await switchPage(activePage);
 }
 async function checkConnection() {
     const dot = document.getElementById('connection-dot');
@@ -233,7 +239,7 @@ async function checkConnection() {
 
 document.querySelectorAll('.nav-link').forEach(button =>
     button.addEventListener('click', () => switchPage(button.dataset.page)));
-document.getElementById('refresh-button').addEventListener('click', () => loadPage(activePage));
+document.getElementById('refresh-button').addEventListener('click', () => loadPage(activePage));\ndocument.getElementById('admin-login-button').addEventListener('click', () => {\n    document.getElementById('login-screen').hidden = false;\n    document.getElementById('login-email').focus();\n});\ndocument.getElementById('login-cancel').addEventListener('click', () => {\n    document.getElementById('login-screen').hidden = true;\n    setLoginMessage('');\n});
 document.getElementById('logout-button').addEventListener('click', async () => {
     const { error } = await supabase.auth.signOut();
     if (error) console.error('Ошибка выхода:', error.message);
