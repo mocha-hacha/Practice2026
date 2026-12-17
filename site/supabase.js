@@ -231,9 +231,9 @@ function setupAdminControls(pageName) {
         if (!id || !/^\d+$/.test(id)) return;
         const cell=document.createElement('td');
         cell.className='row-actions';
-        cell.innerHTML='<button type="button" class="row-edit">Изменить</button> <button type="button" class="row-delete">Удалить</button>';
+        cell.innerHTML='<button type="button" class="row-edit">Изменить</button>' + (pageName==='orders' || pageName==='deliveries' ? '' : ' <button type="button" class="row-delete">Удалить</button>');
         cell.querySelector('.row-edit').addEventListener('click',()=>editRecord(pageName,id,row));
-        cell.querySelector('.row-delete').addEventListener('click',()=>deleteRecord(pageName,id));
+        cell.querySelector('.row-delete')?.addEventListener('click',()=>deleteRecord(pageName,id));
         row.append(cell);
     });
 }
@@ -247,7 +247,7 @@ function openEditor(pageName, record={}) {
         let value=record[field.name] ?? field.default ?? '';
         if(field.type==='datetime-local' && value) value=new Date(value).toISOString().slice(0,16);
         if(field.type==='select') return '<label>'+escapeHtml(field.label)+'<select name="'+field.name+'">'+field.options.map(option=>'<option '+(option===value?'selected':'')+'>'+escapeHtml(option)+'</option>').join('')+'</select></label>';
-        return '<label>'+escapeHtml(field.label)+'<input name="'+field.name+'" type="'+field.type+'" value="'+escapeHtml(value)+'" '+(field.required?'required':'')+' '+(field.min!==undefined?'min="'+field.min+'"':'')+' '+(field.step?'step="'+field.step+'"':'')+'></label>';
+        return '<label>'+escapeHtml(field.label)+'<input name="'+field.name+'" type="'+field.type+'" value="'+escapeHtml(value)+'" '+(field.required?'required':'')+' '+(field.min!==undefined?'min="'+field.min+'"':'')+' '+(field.step?'step="'+field.step+'"':'')+(field.name==='quantity_remaining' && record.quantity_received!==undefined?' max="'+record.quantity_received+'"':'')+'></label>';
     }).join('');
     showEditor(config.title,fields,async form=>{
         const values=Object.fromEntries(new FormData(form).entries());
