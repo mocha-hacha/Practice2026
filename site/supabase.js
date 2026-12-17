@@ -218,10 +218,12 @@ function setupAdminControls(pageName) {
     const body=document.querySelector('#page-content tbody');
     if (!body) return;
     const table=body.closest('table');
-    if (!table || table.dataset.actionsAdded==='1') return;
-    table.dataset.actionsAdded='1';
-    const head=table.querySelector('thead tr');
-    if (head) head.insertAdjacentHTML('beforeend','<th>Действия</th>');
+    if (!table) return;
+    if (table.dataset.actionsAdded!=='1') {
+        table.dataset.actionsAdded='1';
+        const head=table.querySelector('thead tr');
+        if (head) head.insertAdjacentHTML('beforeend','<th>Действия</th>');
+    }
     body.querySelectorAll('tr[data-record-id], tr').forEach(row=>{
         if (row.querySelector('.row-actions') || row.querySelector('.empty')) return;
         let id=row.dataset.recordId;
@@ -242,7 +244,8 @@ function openEditor(pageName, record={}) {
     const config=adminConfigs[pageName];
     if (!config) return;
     const fields=config.fields.map(field=>{
-        const value=record[field.name] ?? field.default ?? '';
+        let value=record[field.name] ?? field.default ?? '';
+        if(field.type==='datetime-local' && value) value=new Date(value).toISOString().slice(0,16);
         if(field.type==='select') return '<label>'+escapeHtml(field.label)+'<select name="'+field.name+'">'+field.options.map(option=>'<option '+(option===value?'selected':'')+'>'+escapeHtml(option)+'</option>').join('')+'</select></label>';
         return '<label>'+escapeHtml(field.label)+'<input name="'+field.name+'" type="'+field.type+'" value="'+escapeHtml(value)+'" '+(field.required?'required':'')+' '+(field.min!==undefined?'min="'+field.min+'"':'')+' '+(field.step?'step="'+field.step+'"':'')+'></label>';
     }).join('');
