@@ -3,12 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Баба Зины — учёт ресторана</title>
+    <meta name="theme-color" content="#202a35">
+    <title>Баба Зины — панель управления</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/tables.css">
 </head>
 <body>
-    <div class="app">
+    <section class="login-screen" id="login-screen">
+        <form class="login-card" id="login-form">
+            <div class="brand-mark login-mark">БЗ</div>
+            <p class="login-eyebrow">ПЕЛЬМЕННАЯ · УПРАВЛЕНИЕ</p>
+            <h1>Баба Зины</h1>
+            <p class="login-description">Войдите, чтобы открыть административную панель.</p>
+            <label for="login-email">Электронная почта</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" required>
+            <label for="login-password">Пароль</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="login-submit" id="login-submit" type="submit">Войти</button>
+            <p class="login-message" id="login-message" role="status"></p>
+        </form>
+    </section>
+
+    <div class="app" id="app" hidden>
         <aside class="sidebar">
             <div class="brand">
                 <div class="brand-mark">БЗ</div>
@@ -29,7 +45,7 @@
             </nav>
             <div class="sidebar-footer">
                 <span class="connection-dot" id="connection-dot"></span>
-                <span id="connection-label">Проверка подключения…</span>
+                <span id="connection-label">Ожидание входа</span>
             </div>
         </aside>
         <main class="main">
@@ -37,7 +53,8 @@
                 <div><div class="breadcrumb">ПЕЛЬМЕННАЯ / УПРАВЛЕНИЕ</div><h1 id="page-title">Обзор</h1></div>
                 <div class="topbar-right">
                     <span class="today-label" id="today-label"></span>
-                    <button class="refresh-button" id="refresh-button" type="button">Обновить данные</button>
+                    <button class="refresh-button" id="refresh-button" type="button">Обновить</button>
+                    <button class="logout-button" id="logout-button" type="button">Выйти</button>
                 </div>
             </header>
             <div class="page-content" id="page-content" aria-live="polite">
