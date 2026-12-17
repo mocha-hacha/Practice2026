@@ -169,46 +169,6 @@ py -m http.server 8000
 
 Перед входом необходимо создать пользователя в Supabase Dashboard → Authentication → Users. Для реального развёртывания также следует ограничить создание пользователей и выдавать доступ только сотрудникам, которым разрешено видеть складские и заказные данные.
 
-## Структура репозитория
-
-```text
-Practice2026/
-├── site/
-│   ├── index.html
-│   ├── supabase.js
-│   ├── css/
-│   │   ├── style.css
-│   │   └── tables.css
-│   └── pages/
-│       ├── dashboard.html
-│       ├── stock.html
-│       ├── deliveries.html
-│       ├── batches.html
-│       ├── dishes.html
-│       ├── recipes.html
-│       ├── orders.html
-│       ├── stop-list.html
-│       ├── expiration.html
-│       └── supplies.html
-├── sql/
-│   ├── 01_test_table.sql
-│   ├── 02_test2_deliveries.sql
-│   ├── 03_delivery_schema.sql
-│   ├── 04_baba_ziny_batches_and_test_delivery.sql
-│   ├── 05_test_delivery_additional_products.sql
-│   ├── 06_order_management.sql
-│   ├── 07_stock_and_expiration_views.sql
-│   ├── 08_public_read_stock_views.sql
-│   └── 09_expiration_alerts_and_supply_recommendations.sql
-└── README.md
-```
-
-Файлы с префиксом `01` и `02` относятся к первоначальной проверке и подготовке тестовых данных. Рабочая структура поставок описана в последующих SQL-файлах.
-
-## Запуск сайта локально
-
-Инструкции для Windows приведены в разделе «Вход и права доступа». Для Linux/macOS перейдите в каталог `Practice2026/site` и выполните `python3 -m http.server 8000`, затем откройте `http://localhost:8000`.
-
 ## Проверка и тестирование
 
 В ходе разработки выполнялись проверки:
